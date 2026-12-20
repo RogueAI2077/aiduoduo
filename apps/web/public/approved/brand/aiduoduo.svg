@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="95.77 114.77 1061.46 1061.46" width="512" height="512" role="img" aria-label="AI多多网">
+  <defs>
+    <clipPath id="body"><path d="M151 1051.5 C124 1051.5 109.3 1030.1 121.6 1003.2 L475.6 292.1 C492.8 256.2 522.8 238.5 564.7 238.5 H689 C731.2 238.5 758.6 257.3 778.1 296.4 L1131 1008.6 C1143.4 1035.5 1130 1051.5 1106 1051.5 H892 C868.7 1051.5 854 1038.8 845.2 1018.5 L615.6 528.3 L369 1019.5 C358.2 1041.1 342.2 1051.5 321 1051.5 Z"/></clipPath>
+    <clipPath id="face"><path d="M516 249.4 C543.8 241.4 566 255.5 582 291.3 C602 337.6 624.5 393.8 640.5 435.5 C647.6 453 646 467.6 637.8 484.5 L508.4 738.4 Q503.2 750.9 490.2 756.9 L185.9 904.3 C171 911.5 169.4 924.8 181.1 934.2 L326 1053 H80 V270 L430 240 Z"/></clipPath>
+    <linearGradient id="rear" gradientUnits="userSpaceOnUse" x1="625" y1="252" x2="1050" y2="1060">
+      <stop stop-color="#8156fa"/><stop offset=".38" stop-color="#764bfa"/><stop offset=".72" stop-color="#8057fa"/><stop offset="1" stop-color="#7144eb"/>
+    </linearGradient>
+    <radialGradient id="depth" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(611 478) rotate(-22) scale(199 300)">
+      <stop stop-color="#4421b9" stop-opacity="0.97"/><stop offset=".36" stop-color="#4421b9" stop-opacity=".66"/><stop offset=".68" stop-color="#4421b9" stop-opacity=".23"/><stop offset="1" stop-color="#4421b9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="298" y1="851" x2="373" y2="1004">
+      <stop stop-color="#4420ae"/><stop offset=".48" stop-color="#5427c3"/><stop offset="1" stop-color="#6935dc"/>
+    </linearGradient>
+    <linearGradient id="front" gradientUnits="userSpaceOnUse" x1="373" y1="253" x2="642" y2="810">
+      <stop stop-color="#bea5ff"/><stop offset=".47" stop-color="#966fff"/><stop offset=".85" stop-color="#7646f1"/><stop offset="1" stop-color="#814dff"/>
+    </linearGradient>
+    <radialGradient id="softbox" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(485 368) rotate(27) scale(101 412)">
+      <stop stop-color="#e6d9ff" stop-opacity="0.26"/><stop offset="1" stop-color="#e6d9ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="return" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(222 963) rotate(39) scale(132 58)">
+      <stop stop-color="#bf90ff" stop-opacity="0.16"/><stop offset="1" stop-color="#bf90ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="778" y1="550" x2="878" y2="500">
+      <stop stop-color="#b193ff" stop-opacity="0"/><stop offset="1" stop-color="#b193ff" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#body)">
+    <path fill="url(#rear)" d="M80 200h1080v900H80z"/>
+    <path fill="url(#depth)" d="M80 200h1080v900H80z"/>
+    <path fill="url(#edge)" d="M80 200h1080v900H80z"/>
+    <path fill="url(#fold)" d="M98 708H520V1070H98z"/>
+    <g clip-path="url(#face)">
+      <path fill="url(#front)" d="M80 200h600v900H80z"/>
+      <path fill="url(#softbox)" d="M80 200h600v900H80z"/>
+      <path fill="url(#return)" d="M80 200h600v900H80z"/>
+    </g>
+  </g>
+  <circle cx="613" cy="917" r="125.8" fill="#ff7835"/>
+</svg>

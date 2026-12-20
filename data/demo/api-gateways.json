@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "isDemo": true,
+  "notice": "Synthetic demonstration API gateway profiles using .example domains. Rankings always compare identical fixed workloads (e.g., 1M input + 200K output + cache ratio), never raw average multipliers.",
+  "gateways": [
+    {
+      "id": "demo-gw-01",
+      "name": "Harbor Direct Gateway（演示）",
+      "websiteUrl": "https://harbor-gateway.example",
+      "statusUrl": "https://status.harbor-gateway.example",
+      "protocols": ["openai-chat", "openai-responses", "anthropic-messages"],
+      "upstreamType": "official_api",
+      "upstreamLabel": "官方企业 API 直连（声明）",
+      "rechargeCurrency": "CNY",
+      "cnyPerUsdCredit": 7.0,
+      "modelMultipliers": {
+        "openai-gpt-6-2-sol": 1.0,
+        "anthropic-claude-sonnet-5-5": 1.0,
+        "google-gemini-4-neon": 1.05,
+        "deepseek-v4-pro-peak": 1.0
+      },
+      "rateLimitNote": "单 Key 60 RPM / 200K TPM（演示披露）",
+      "refundPolicy": "未消费余额支持 7 日原路退回（演示披露）",
+      "uptime7d": 99.82,
+      "riskLabels": ["demo_fixture"],
+      "affiliatedWithAiduoduo": false,
+      "verifiedAt": "2026-12-20",
+      "isDemo": true
+    },
+    {
+      "id": "demo-gw-02",
+      "name": "Meridian Cloud Router（演示）",
+      "websiteUrl": "https://meridian-router.example",
+      "statusUrl": "https://status.meridian-router.example",
+      "protocols": ["openai-chat", "anthropic-messages", "gemini-generate-content"],
+      "upstreamType": "cloud_partner",
+      "upstreamLabel": "云厂商托管推理节点（声明）",
+      "rechargeCurrency": "USD",
+      "cnyPerUsdCredit": 6.85,
+      "modelMultipliers": {
+        "openai-gpt-6-2-sol": 1.08,
+        "anthropic-claude-sonnet-5-5": 1.02,
+        "google-gemini-4-neon": 1.0,
+        "deepseek-v4-pro-peak": 1.05
+      },
+      "rateLimitNote": "按分级配额动态流控（演示披露）",
+      "refundPolicy": "支持对公发票，余额 12 个月有效（演示披露）",
+      "uptime7d": 99.64,
+      "riskLabels": ["demo_fixture"],
+      "affiliatedWithAiduoduo": false,
+      "verifiedAt": "2026-12-20",
+      "isDemo": true
+    },
+    {
+      "id": "demo-gw-03",
+      "name": "Vektor Economy Relay（演示）",
+      "websiteUrl": "https://vektor-relay.example",
+      "statusUrl": "https://status.vektor-relay.example",
+      "protocols": ["openai-chat"],
+      "upstreamType": "mixed_reseller",
+      "upstreamLabel": "多上游混合路由（需关注缓存与稳定性）",
+      "rechargeCurrency": "CNY",
+      "cnyPerUsdCredit": 5.8,
+      "modelMultipliers": {
+        "openai-gpt-6-2-sol": 1.15,
+        "anthropic-claude-sonnet-5-5": 1.25,
+        "google-gemini-4-neon": 1.1,
+        "deepseek-v4-pro-peak": 0.95
+      },
+      "rateLimitNote": "高峰期可能触发限流与队列等待（演示披露）",
+      "refundPolicy": "充值后不可退，建议小额验证（演示披露）",
+      "uptime7d": 97.4,
+      "riskLabels": ["demo_fixture", "mixed_upstream", "no_refund_policy"],
+      "affiliatedWithAiduoduo": false,
+      "verifiedAt": "2026-12-20",
+      "isDemo": true
+    }
+  ]
+}

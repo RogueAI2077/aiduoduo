@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-12-18",
+  "capturedAt": "2026-12-20",
+  "baseCurrency": "USD",
+  "direction": "currency_units_per_1_usd",
+  "sourceName": "International Monetary Fund (IMF) Representative Exchange Rates",
+  "sourceUrl": "https://www.imf.org/external/np/fin/data/rms_rep.aspx",
+  "note": "Exact IMF representative rates observed on 2026-12-18 (most recent business day prior to 2026-12-20). GBP (1.279350 USD/GBP) and EUR (1.070400 USD/EUR) are inverted to currency units per 1 USD (1 / usdPerUnit) for unified display conversion.",
+  "ratesPerUSD": {
+    "USD": 1,
+    "CNY": 6.7032,
+    "JPY": 161.3,
+    "GBP": 0.781647,
+    "EUR": 0.93423,
+    "MXN": 20.0927,
+    "INR": 92.3659,
+    "BRL": 5.6801
+  }
+}

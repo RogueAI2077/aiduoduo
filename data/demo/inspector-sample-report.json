@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.1.0",
+  "tool": "@aiduoduo/api-inspector",
+  "toolVersion": "1.0.0",
+  "isSample": true,
+  "generatedAt": "2026-12-20T08:30:00Z",
+  "target": {
+    "baseUrl": "https://harbor-gateway.example/v1",
+    "protocol": "openai-chat",
+    "requestedModel": "gpt-6.2-sol"
+  },
+  "verdict": "compatible",
+  "upstreamOrigin": "unverified",
+  "disclaimer": "Protocol and latency inspection verifies HTTP/SSE formatting, declared model metadata, usage fields, and JSON text output behavior. It cannot prove upstream contractual authorization.",
+  "summary": {
+    "httpStatus": 200,
+    "declaredModel": "gpt-6.2-sol",
+    "modelNameMatches": true,
+    "firstByteMs": 395,
+    "ttftMs": 412,
+    "totalLatencyMs": 1185,
+    "streamingSupported": true,
+    "usageFieldsComplete": true,
+    "jsonTextOutputPassed": true
+  },
+  "checks": [
+    {
+      "id": "connectivity",
+      "label": "HTTP 连通性与响应解析",
+      "status": "pass",
+      "detail": "HTTP 200 in 1185 ms (full body read, 0 redirects)."
+    },
+    {
+      "id": "model-match",
+      "label": "声明模型名一致性",
+      "status": "pass",
+      "detail": "Declared model matches requested model (gpt-6.2-sol)."
+    },
+    {
+      "id": "streaming-sse",
+      "label": "SSE 流式有效文本与首字延迟 (TTFT)",
+      "status": "pass",
+      "detail": "Parsed SSE text delta frame; first-byte=395 ms, TTFT=412 ms."
+    },
+    {
+      "id": "usage-schema",
+      "label": "Usage 计费字段完整性",
+      "status": "pass",
+      "detail": "Returned numeric input and output token counts."
+    },
+    {
+      "id": "json-text-output",
+      "label": "JSON 文本输出测试",
+      "status": "pass",
+      "detail": "Parsed strict {\"ok\":true} payload from response text."
+    }
+  ]
+}

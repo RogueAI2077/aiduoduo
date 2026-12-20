@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIduoduo Demo Merchant Profile",
+  "type": "object",
+  "required": ["id", "name", "channelType", "websiteUrl", "aftersalesSummary", "isDemo"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^demo-merchant-[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 2 },
+    "channelType": { "type": "string", "enum": ["platform-store", "independent-store"] },
+    "websiteUrl": { "type": "string", "pattern": "^https://[a-z0-9.-]+\\.example(/.*)?$" },
+    "aftersalesSummary": { "type": "string" },
+    "isDemo": { "const": true }
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+.next/
+dist/
+out/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.tsbuildinfo
+next-env.d.ts
+inspector-report.json
+inspector-report.md
+*.local
+*.pem
+*.key

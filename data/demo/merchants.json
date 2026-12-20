@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "isDemo": true,
+  "notice": "All merchants in this file are synthetic demonstration fixtures using RFC 2606 .example domains. They do not represent real production listings or purchasable links.",
+  "merchants": [
+    {
+      "id": "demo-merchant-01",
+      "name": "北极星数字商店（演示）",
+      "channelType": "platform-store",
+      "websiteUrl": "https://northstar-digital.example",
+      "aftersalesSummary": "商家自行声明：首月异常按天折算处理（演示条款）",
+      "disclosureLevel": "verified-demo",
+      "operatingSince": "2024-06",
+      "isDemo": true
+    },
+    {
+      "id": "demo-merchant-02",
+      "name": "云港订阅中心（演示）",
+      "channelType": "independent-store",
+      "websiteUrl": "https://cloudharbor-sub.example",
+      "aftersalesSummary": "商家自行声明：提供工单支持与退款说明（演示条款）",
+      "disclosureLevel": "verified-demo",
+      "operatingSince": "2025-01",
+      "isDemo": true
+    },
+    {
+      "id": "demo-merchant-03",
+      "name": "轻舟软件服务（演示）",
+      "channelType": "platform-store",
+      "websiteUrl": "https://lightboat-software.example",
+      "aftersalesSummary": "商家自行声明：7 日内未生效可退款（演示条款）",
+      "disclosureLevel": "standard-demo",
+      "operatingSince": "2024-11",
+      "isDemo": true
+    },
+    {
+      "id": "demo-merchant-04",
+      "name": "星桥企业订阅（演示）",
+      "channelType": "independent-store",
+      "websiteUrl": "https://starbridge-team.example",
+      "aftersalesSummary": "商家自行声明：支持企业团队席位对公开票（演示条款）",
+      "disclosureLevel": "verified-demo",
+      "operatingSince": "2023-09",
+      "isDemo": true
+    },
+    {
+      "id": "demo-merchant-05",
+      "name": "蓝鲸工具站（演示）",
+      "channelType": "independent-store",
+      "websiteUrl": "https://bluewhale-tools.example",
+      "aftersalesSummary": "商家自行声明：自助开通指南与工作日客服（演示条款）",
+      "disclosureLevel": "standard-demo",
+      "operatingSince": "2025-04",
+      "isDemo": true
+    },
+    {
+      "id": "demo-merchant-06",
+      "name": "澄光数字渠道（演示）",
+      "channelType": "platform-store",
+      "websiteUrl": "https://clearlight-channel.example",
+      "aftersalesSummary": "商家自行声明：明码标价无隐藏续费（演示条款）",
+      "disclosureLevel": "verified-demo",
+      "operatingSince": "2024-03",
+      "isDemo": true
+    }
+  ]
+}

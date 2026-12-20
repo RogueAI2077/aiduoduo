@@ -1,0 +1,35 @@
+# AIduoduo Community Edition — Dual-Tier Licensing
+
+This repository separates OSI-approved MIT core libraries/scripts from the Source-Available web storefront so developers can reuse the core tooling freely while protecting the `AIduoduo / AI多多网` storefront from unauthorized public cloning.
+
+## 1. Core Packages & Verification Scripts — MIT License
+
+All code inside the following paths is licensed under the **MIT License** (see `packages/*/LICENSE` for full MIT text):
+
+- `packages/price-schema/`
+- `packages/subscription-math/`
+- `packages/api-inspector/`
+- `scripts/`
+- Root configuration files (`package.json`, `.gitignore`)
+
+## 2. Web Storefront (`apps/web/*`) — Source-Available Non-Commercial License
+
+Copyright (c) 2026 AIduoduo (AI多多网). All rights reserved.
+
+> **Clarity Notice:** Because Section 2 restricts public hosted deployment and commercial operation, `apps/web/` is **Source-Available**, not an OSI-approved open-source license. Original guide prose inside `apps/web/src/lib/guides-data.ts` is additionally governed by `DATA_LICENSE.md`; embedded third-party font files remain under their respective upstream licenses listed in `THIRD_PARTY_NOTICES.md`.
+
+### Permitted Uses (`apps/web/*`)
+You are granted a non-exclusive, royalty-free right to:
+1. View, read, study, and audit the source code.
+2. Run and modify `apps/web/` locally (or on private internal networks) for personal, educational, research, or non-commercial evaluation.
+3. Submit Issues, Pull Requests, translations, and bug fixes to this repository.
+
+### Prohibited Uses Without Prior Written Authorization (`apps/web/*`)
+Without prior written permission from AIduoduo (AI多多网), you may **not**:
+1. Deploy or host `apps/web/` (or a derivative version of it) as a publicly accessible website, mirror, demo portal, or SaaS — whether commercial or free — to prevent brand confusion and unauthorized service cloning.
+2. Monetize any deployment of `apps/web/` via advertisements, affiliate/referral links, paid listings, sponsorships, or paid traffic redirection.
+3. Operate a competing commercial subscription or API price comparison directory derived from `apps/web/`.
+4. Use `AI多多网` / `AIduoduo` branding, logos, or `assets/*` showcase screenshots to imply official affiliation or endorsement (see `TRADEMARKS.md` and `DATA_LICENSE.md`).
+
+### Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
