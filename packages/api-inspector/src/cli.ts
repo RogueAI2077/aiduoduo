@@ -41,16 +41,25 @@ async function main() {
   const apiKey = String(process.env.AIDUODUO_INSPECT_KEY || '').trim();
   const args = parseArgs(process.argv.slice(2));
   if (args.help || !args['base-url'] || !args.model) {
-    console.log(`Usage:
-  AIDUODUO_INSPECT_KEY="<TEMP_TEST_KEY>" npm run inspect -- \\
-    --base-url https://api.example/v1 \\
-    --protocol openai-chat \\
-    --model gpt-6.2-sol \\
-    [--format json|md] [--out inspector-report.json] [--force]
+    console.log(`Usage (Bash / zsh compatible; replace https://api.example.com/v1 with your trusted endpoint):
+  (
+    set +x
+    printf 'Temporary test API key: ' >&2
+    IFS= read -rs AIDUODUO_INSPECT_KEY || exit 1
+    printf '\\n' >&2
+    [ -n "$AIDUODUO_INSPECT_KEY" ] || exit 1
+    AIDUODUO_INSPECT_KEY="$AIDUODUO_INSPECT_KEY" npm run inspect -- \\
+      --base-url 'https://api.example.com/v1' \\
+      --protocol 'openai-responses' \\
+      --model 'gpt-6.2-sol' \\
+      [--format json|md] [--out ./inspector-report.json] [--force]
+  )
 
 Security Notes:
   - Runs locally on your machine. Your temporary API key is sent directly to the target baseUrl you specify; AIduoduo never receives, proxies, or stores it.
   - Pass the key via AIDUODUO_INSPECT_KEY environment variable (CLI flag keys are intentionally disabled to avoid shell history/process-list exposure).
+  - Performs up to 2 requests (non-streaming + streaming) that may incur API charges on the target endpoint.
+  - New report files are created with mode 0600 (overwrite refused unless --force) and echoed keys are redacted; review baseUrl, model, and timestamps before sharing.
   - Supported protocols: ${VALID_PROTOCOLS.join(', ')}`);
     process.exit(args.help ? 0 : 1);
   }

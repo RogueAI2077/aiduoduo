@@ -28,7 +28,7 @@ function posixSingleQuote(value: string): string {
 
 export function DetectorClient({ sampleReport }: Props) {
   const [baseUrl, setBaseUrl] = useState('https://api.example.com/v1');
-  const [protocol, setProtocol] = useState<ApiProtocol>('openai-chat');
+  const [protocol, setProtocol] = useState<ApiProtocol>('openai-responses');
   const [model, setModel] = useState('gpt-6.2-sol');
   const [copyStatus, setCopyStatus] = useState<'idle' | 'ok' | 'err'>('idle');
 
@@ -51,12 +51,18 @@ export function DetectorClient({ sampleReport }: Props) {
 
   const cliCommand = commandReady
     ? [
-        'read -rsp "Temporary test API key: " AIDUODUO_INSPECT_KEY && echo ""',
-        `AIDUODUO_INSPECT_KEY="$AIDUODUO_INSPECT_KEY" npm run inspect -- \\`,
-        `  --base-url ${posixSingleQuote(cleanUrl)} \\`,
-        `  --protocol ${posixSingleQuote(protocol)} \\`,
-        `  --model ${posixSingleQuote(cleanModel)} \\`,
-        `  --out ./inspector-report.json`,
+        '(',
+        '  set +x',
+        `  printf 'Temporary test API key: ' >&2`,
+        '  IFS= read -rs AIDUODUO_INSPECT_KEY || exit 1',
+        `  printf '\\n' >&2`,
+        '  [ -n "$AIDUODUO_INSPECT_KEY" ] || exit 1',
+        `  AIDUODUO_INSPECT_KEY="$AIDUODUO_INSPECT_KEY" npm run inspect -- \\`,
+        `    --base-url ${posixSingleQuote(cleanUrl)} \\`,
+        `    --protocol ${posixSingleQuote(protocol)} \\`,
+        `    --model ${posixSingleQuote(cleanModel)} \\`,
+        `    --out ./inspector-report.json`,
+        ')',
       ].join('\n')
     : '# 请先输入合法的纯 HTTPS Base URL（不含查询参数或锚点）与仅含字母/数字/._:/- 的模型名';
 
@@ -114,10 +120,10 @@ export function DetectorClient({ sampleReport }: Props) {
         <section className="card stack-md" aria-labelledby="cli-builder-heading">
           <div>
             <h2 id="cli-builder-heading" style={{ fontSize: 17 }}>
-              第一步：生成本机 CLI 检测命令（无回显读入 Key）
+              第一步：生成本机 CLI 检测命令（兼容 Bash / zsh 静默读入）
             </h2>
             <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>
-              支持 OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Google Gemini；禁止 HTTP 重定向，单次最多输出 48 Token，参数采用 POSIX 单引号严格转义。
+              支持 OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Google Gemini；禁止 HTTP 重定向，最多发 2 次探测请求（非流式 + 流式，每次上限 48 Token，可能产生费用），参数采用 POSIX 单引号转义。默认 <code>api.example.com</code> 为占位地址，实测前请替换为可信接口。
             </p>
           </div>
 
@@ -212,7 +218,7 @@ export function DetectorClient({ sampleReport }: Props) {
               第二步：离线导入脱敏 JSON 报告
             </h2>
             <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>
-              将本机生成的 <code>inspector-report.json</code> 粘贴到下方即可在当前浏览器离线解析渲染（不会向任何服务器发送数据，且严格校验结构与拦截常见密钥模式）。
+              将本机生成的 <code>inspector-report.json</code> 粘贴到下方即可在当前浏览器离线解析渲染（不会向任何服务器发送数据，且严格校验结构与拦截常见密钥模式；对外分享报告前请自行检查目标地址、模型名与时间戳）。
             </p>
           </div>
 

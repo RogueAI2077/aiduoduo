@@ -71,9 +71,9 @@ export function OfficialPricesClient({
     <main className="site-width hub-main">
       <div className="page-header">
         <div>
-          <h1>全球官方 AI 订阅价格对照（公开核验基准）</h1>
+          <h1>多地区官方 AI 订阅价格对照（公开核验基准）</h1>
           <p>
-            仅纳入金额与计费周期均获直接核验的记录（价格核验：{verifiedAt}；参考汇率：
+            当前覆盖 6 个国家或地区，仅纳入金额与计费周期均获直接核验的记录（价格核验：{verifiedAt}；参考汇率：
             <a
               href={fx.sourceUrl}
               target="_blank"

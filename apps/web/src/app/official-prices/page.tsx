@@ -3,7 +3,7 @@ import { OfficialPricesClient } from '@/components/OfficialPricesClient';
 import { firstQueryParam, loadCommunityDataset } from '@/lib/community-data';
 
 export const metadata: Metadata = {
-  title: '全球官方 AI 订阅价格对照',
+  title: '多地区官方 AI 订阅价格对照',
 };
 
 export default async function OfficialPricesPage({

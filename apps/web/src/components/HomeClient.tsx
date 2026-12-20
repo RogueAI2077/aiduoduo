@@ -15,7 +15,7 @@ interface Props {
 
 export function HomeClient({ fx, officialSubscriptions, guides }: Props) {
   const router = useRouter();
-  const [mode, setMode] = useState<'channels' | 'official' | 'gateways'>('channels');
+  const [mode, setMode] = useState<'official' | 'gateways' | 'channels'>('official');
   const [query, setQuery] = useState('');
 
   const findOfficial = (id: string) => officialSubscriptions.find((r) => r.id === id);
@@ -55,7 +55,7 @@ export function HomeClient({ fx, officialSubscriptions, guides }: Props) {
             <em>怎么买更划算？</em>
           </h1>
           <p className="hero-desc">
-            以 2026-12 公开核验的全球官方订阅与官方 API 价格为基准，提供无人工置顶的第三方商家比价演示框架、固定工作负载 API 成本估算与本机运行的接口协议检测器。
+            以 2026-12 公开核验的多地区官方订阅（当前覆盖 6 个国家/地区）与 16 个官方 API 费率为基准，提供无人工置顶的第三方商家比价演示框架、固定工作负载 API 成本估算与本机运行的接口协议检测器。
           </p>
         </div>
 
@@ -63,24 +63,24 @@ export function HomeClient({ fx, officialSubscriptions, guides }: Props) {
           <div className="search-modes" role="group" aria-label="搜索范围">
             <button
               type="button"
-              aria-pressed={mode === 'channels'}
-              onClick={() => setMode('channels')}
-            >
-              商家比价（演示）
-            </button>
-            <button
-              type="button"
               aria-pressed={mode === 'official'}
               onClick={() => setMode('official')}
             >
-              全球官价
+              官方价格
             </button>
             <button
               type="button"
               aria-pressed={mode === 'gateways'}
               onClick={() => setMode('gateways')}
             >
-              API 网关
+              API 估算
+            </button>
+            <button
+              type="button"
+              aria-pressed={mode === 'channels'}
+              onClick={() => setMode('channels')}
+            >
+              报价演示
             </button>
           </div>
 
@@ -266,8 +266,8 @@ export function HomeClient({ fx, officialSubscriptions, guides }: Props) {
             <span className="badge badge-purple" style={{ width: 'fit-content' }}>
               公开核验基准
             </span>
-            <h3>全球官方订阅价</h3>
-            <p>覆盖 OpenAI、Anthropic、Google、xAI 官网与可核验 App Store 原币标价、含税口径与官方原页链接。</p>
+            <h3>多地区官方订阅价</h3>
+            <p>覆盖 OpenAI、Anthropic、Google、xAI 共 6 个国家/地区官网与可核验 App Store 原币标价、含税口径与官方原页链接。</p>
             <span className="guide-meta">
               <span>{officialSubscriptions.length} 条可核验记录</span>
               <span>进入 →</span>

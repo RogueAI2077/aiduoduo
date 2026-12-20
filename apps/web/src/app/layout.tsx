@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: '%s · AI多多网社区版',
   },
   description:
-    '比较 ChatGPT、Claude、Gemini、Grok 全球官方订阅价、官方 API 工作负载估算、第三方商家公开报价演示与本地 API 协议检测。',
+    '比较 ChatGPT、Claude、Gemini、Grok 多地区官方订阅价快照、官方 API 工作负载估算、第三方商家公开报价演示与本机 API 协议检测。',
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [

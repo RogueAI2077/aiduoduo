@@ -73,7 +73,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </p>
         </div>
         <nav className="footer-links" aria-label="底部导航">
-          <Link href="/official-prices">全球官价</Link>
+          <Link href="/official-prices">多地区官价</Link>
           <Link href="/official-api">官方 API</Link>
           <Link href="/api-gateways/inspector">API 协议检测</Link>
           <Link href="/compare/claude-pro">Claude 年付测算</Link>

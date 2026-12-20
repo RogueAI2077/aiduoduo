@@ -116,7 +116,7 @@ export function ChannelsClient({
             打开商家收录模板 →
           </Link>
           <Link href="/official-prices" className="btn btn-secondary">
-            对照全球官方定价
+            对照多地区官方定价
           </Link>
         </div>
       </div>
