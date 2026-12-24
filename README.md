@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="#核心模块">核心模块</a> ·
-  <a href="#真实价格洞察年付倒挂实证">真实价格洞察</a> ·
+  <a href="#真实价格洞察全球标价差价与年付倒挂实证">真实价格洞察</a> ·
   <a href="#快速开始零数据库一键运行">快速开始</a> ·
   <a href="#不使用-api-key也可以体验检测器">无 Key 体验检测器</a> ·
   <a href="#mit-本机-api-协议检测-cli">本机 API 检测 CLI</a> ·
@@ -65,7 +65,18 @@
 
 ---
 
-## 真实价格洞察：年付倒挂实证
+## 真实价格洞察：全球标价差价与年付倒挂实证
+
+> 完整 2026 年 12 月四大平台全球低价区对比表（含 ChatGPT Go/Plus/Pro、Claude Pro/Max、Google AI Pro/Ultra、Grok 全档位中英双语速览）见 **[docs/global-ai-prices-2026-12.md](./docs/global-ai-prices-2026-12.md)**，每日更新的 49 国/地区实时比价见 [aiduoduo.cc/official-prices](https://aiduoduo.cc/official-prices?utm_source=github&utm_medium=readme)。
+
+| 订阅档位（月付） | 美区标价 | 全球最低区参考（2026-12-24 核验） | 相对美区差价 |
+| :--- | :--- | :--- | :---: |
+| **ChatGPT Plus** | `$19.99`（≈ ¥133.9） | 菲律宾 Web `PHP 982.14`（≈ ¥102.5） | **-23%** |
+| **ChatGPT Pro 200 刀档** | `$200`（≈ ¥1,340.0） | 菲律宾 Web `PHP 8,919.64`（≈ ¥930.5） | **-31%** |
+| **Claude Pro** | `$20`（≈ ¥134.0） | 巴基斯坦 `PKR 4,900`（≈ ¥118.5） / 日本 `¥3,000`（≈ ¥124.3） | **-12%** |
+| **Google AI Pro** | `$19.99`（≈ ¥133.9） | 玻利维亚 `BOB 139.99`（≈ ¥80.3） / 埃及 `EGP 809.99`（≈ ¥100.8） | **-40%** |
+| **Google AI Ultra 5x** | `$99.99`（≈ ¥670.0） | 土耳其 Web `TRY 1,479.99`（≈ ¥192.6） | **-71%** |
+| **Grok Plus / Super / Ultra** | `$8` / `$100` / `$200` | **美国 Web 直付即全球最低**（海外 App Store 普遍贵 10%–40%） | **美区最低** |
 
 以 2026-12-20 核验的 [墨西哥区 Apple App Store「Claude by Anthropic」页面](https://apps.apple.com/mx/app/claude-by-anthropic/id6473753684) 为例：
 
