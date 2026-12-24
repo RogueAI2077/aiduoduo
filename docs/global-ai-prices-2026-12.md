@@ -1,6 +1,6 @@
 # 2026 年 12 月主流 AI 订阅全球标价对比 · Global AI Subscription Price Index (Dec 2026)
 
-> **核验基准**：`2026-12-24` 公开官网直付（`web_direct`）与 Apple App Store / Google Play 公开地区标价快照；换算汇率基准 `2026-12-23`（`USD/CNY ≈ 6.7002`）。实际扣款金额因当地税费、发卡行货币转换费及实时汇率波动略有差异。
+> **口径说明**：各地区标价来自公开官网结账配置（`web_direct`，部分地区为**未含当地税费的税前标价**）与 Apple App Store / Google Play 公开页面快照（最近采集基准 `2026-10-19`，以各平台实付结账页为准）；人民币折算按 `2026-12-23` 汇率基准（`USD/CNY ≈ 6.7002`、`USD/PHP ≈ 64.227`）。实际扣款金额因当地税费、发卡行货币转换费及实时汇率波动会有差异。
 > **实时完整 49 国/地区数据与每日汇率换算**：[https://aiduoduo.cc/official-prices](https://aiduoduo.cc/official-prices?utm_source=github&utm_medium=seo_doc)
 
 ---
@@ -10,7 +10,7 @@
 | 平台与档位 | 美区标价（USD / 折合 CNY） | 全球最低区标价（原币 / 折合 CNY） | 最低区相对美区省多少 | 全球最高区参考 |
 | :--- | :--- | :--- | :---: | :--- |
 | **ChatGPT Go** | `$7.99`（约 `¥53.5`） | **埃及 Web** `EGP 192.98`（约 `¥24.0`）<br/>印尼 / 印度 App Store 约 `¥27.3–¥28.9` | **省 55%** | 挪威（约 `¥66.7`） |
-| **ChatGPT Plus** | `$19.99`（约 `¥133.9`） | **菲律宾 Web** `PHP 982.14`（约 `¥102.5`）<br/>菲律宾 App Store `PHP 999`（约 `¥104.2`）<br/>埃及 Web `EGP 877.18`（约 `¥109.1`） | **省 23%** | 哥伦比亚（约 `¥192.9`） |
+| **ChatGPT Plus** | `$19.99`（约 `¥133.9`） | **菲律宾 Web（税前）** `PHP 982.14`（约 `¥102.5`，加当地 12% VAT 约 `¥114.8`）<br/>**菲律宾 App Store** `PHP 999`（约 `¥104.2`）<br/>埃及 Web（税前）`EGP 877.18`（约 `¥109.1`） | **省 22%–23%**（按 App Store / 税前计） | 哥伦比亚（约 `¥192.9`） |
 | **ChatGPT Pro (100 刀档)** | `$100`（约 `¥670.0`） | **墨西哥 Web** `MXN 1,700`（约 `¥569.6`）<br/>智利 Web 约 `¥570.0` · 瑞典 Web 约 `¥570.7` | **省 15%** | 挪威（约 `¥801.7`） |
 | **ChatGPT Pro (200 刀档)** | `$200`（约 `¥1,340.0`） | **菲律宾 Web** `PHP 8,919.64`（约 `¥930.5`）<br/>菲律宾 App Store `PHP 9,990`（约 `¥1,042.2`） | **省 31%**（约 ¥410/月） | 哥伦比亚（约 `¥1,930.5`） |
 | **Claude Pro** | `$20`（约 `¥134.0`） | **巴基斯坦 App Store / Google Play** `PKR 4,900`（约 `¥118.5`）<br/>日本 App Store `JPY 3,000`（约 `¥124.3`）<br/>埃及 App Store `EGP 999.99`（约 `¥124.4`） | **省 12%** | 哥伦比亚（约 `¥192.9`） |
@@ -42,9 +42,9 @@
 
 ## 三、Quick Reference (English Summary for Global Developers)
 
-As of **December 24, 2026** (FX reference `1 USD = 6.7002 CNY`), verified regional pricing across OpenAI, Anthropic, Google, and xAI shows sharp structural differences:
+As of **December 2026** (regional list snapshots captured `2026-10-19`, converted at `2026-12-23` FX `1 USD = 6.7002 CNY`; note that some `web_direct` configs are tax-exclusive before local VAT):
 
-- **ChatGPT Plus (`$19.99` US)**: Lowest verified regional direct pricing is **Philippines (`PHP 982.14` ≈ `$15.30`)** and **Egypt (`EGP 877.18` ≈ `$16.28`)**, ~19%–23% below US pricing. **ChatGPT Pro `$200`** drops to `PHP 8,919.64` (≈ `$138.88`) on Philippines Web.
+- **ChatGPT Plus (`$19.99` US)**: Lowest verified regional listing is **Philippines App Store (`PHP 999` ≈ `$15.55`)** and **Philippines Web pre-tax (`PHP 982.14` ≈ `$15.29`, before 12% local VAT)**, plus **Egypt Web pre-tax (`EGP 877.18` ≈ `$16.28`)**. **ChatGPT Pro `$200`** is listed at `PHP 8,919.64` pre-tax on Philippines Web (`PHP 9,990` on Philippines App Store).
 - **Claude Pro (`$20` US) & Max (`$100` / `$200` US)**: Narrowest global spread. Lowest verified Pro regions are **Pakistan (`PKR 4,900` ≈ `$17.69`)** and **Japan (`JPY 3,000` ≈ `$18.55`)**. For Max 5x/20x, **New Zealand** and **UK** are ~5%–7% below US web pricing.
 - **Google AI Pro (`$19.99` US) & Ultra (`$99.99` / `$199.99` US)**: Largest regional discounts — **Bolivia** (`BOB 139.99` ≈ `$11.98` for Pro; `BOB 1,399.99` ≈ `$119.83` for Ultra 20x) and **Turkey** (`TRY 1,479.99` ≈ `$28.75` for Ultra 5x).
 - **Grok Plus / Premium / Super / Ultra**: **US web direct (`$8` / `$30` / `$100` / `$200`)** is already at or near the global floor; international App Store tiers typically cost 10%–40% more.
