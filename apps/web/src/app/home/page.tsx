@@ -8,6 +8,7 @@ export default function HomePage() {
     <HomeClient
       fx={data.fx}
       officialSubscriptions={data.officialSubscriptions}
+      officialApiCount={data.officialApis.length}
       guides={COMMUNITY_GUIDES}
     />
   );

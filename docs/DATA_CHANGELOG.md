@@ -1,0 +1,21 @@
+# Official Dataset Changelog
+
+> Automated real-diff-only log for `data/official/`. Entries are appended **only** when official central bank FX rates or primary-source vendor pricing genuinely change—zero empty commits.
+
+## 2026-12-25 — Official API Pricing Expansion (+14 Primary-Source Verified Models)
+
+- **Coverage**: Expanded `data/official/api-prices.json` from 16 models (5 providers) to **30 official models across 7 providers** (`OpenAI`, `Anthropic`, `Google`, `DeepSeek`, `xAI`, `Z.ai (GLM)`, `MiniMax`).
+- **Newly Added Models (all verified directly from official vendor documentation)**:
+  - **OpenAI**: `GPT-5.4 mini` (`$0.75 / $0.075 / $4.50`, 400K ctx, Batch 50%) · `GPT-5.4 nano` (`$0.20 / $0.02 / $1.25`, 400K ctx, Batch 50%)
+  - **Anthropic**: `Claude Opus 5.6` (`$4 / $0.20 / $20`, 1M ctx, Batch 50%) · `Claude Sonnet 5.6` (`$2 / $0.10 / $10`, 1M ctx, Batch 50%)
+  - **DeepSeek**: `DeepSeek V4 Pro (错峰/周末)` (`$0.66 / $0.022 / $1.98`, 50% off-peak) · `DeepSeek V4.1 Flash (错峰/周末)` (`$0.15 / $0.003 / $0.60`, 50% off-peak)
+  - **xAI**: `Grok 4.6` (`$2 / $0.50 / $6`, 500K ctx) · `Grok 4.5` (`$2 / $0.30 / $6`, lower cached input) · `Grok 4.3` (`$1.25 / $0.20 / $2.50`, 1M ctx)
+  - **Z.ai (GLM)**: `GLM-5.4` (`$1.40 / $0.26 / $4.40`, 1M ctx) · `GLM-5.3-FlashX` (`$0.37 / $0.075 / $1.25`, 1M ctx) · `GLM-5.3-Flash` (`$0.15 / $0.03 / $0.50`, 1M ctx)
+  - **MiniMax**: `MiniMax-M4` (`$0.80 / $0.05 / $3.10`, 1M ctx) · `MiniMax-M3.1-Flash` (`$0.15 / $0.015 / $0.60`, 1M ctx)
+- **Automation Added**: Introduced `.github/workflows/sync-official-data.yml` + `scripts/sync-official-data.mjs` (weekday ECB FX real-diff-only sync with ±20% sanity guard + non-destructive vendor pricing drift & `promoEndsAt` expiry monitor).
+
+## 2026-12-24 — Official ECB Reference FX Sync
+
+- **Source**: [European Central Bank (ECB) Euro Foreign Exchange Reference Rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml)
+- **Core FX Deltas (per 1 USD)**: CNY `6.7032 → 6.6791` (-0.36%) · JPY `161.3 → 161.95` (+0.40%) · GBP `0.781647 → 0.782777` (+0.14%) · EUR `0.93423 → 0.935016` (+0.08%) · MXN `20.0927 → 19.9364` (-0.78%) · INR `92.3659 → 92.8943` (+0.57%) · BRL `5.6801 → 5.6492` (-0.54%)
+- **Newly Added ECB Currencies**: `PHP`, `TRY`, `AUD`, `CAD`, `HKD`, `KRW`, `SGD`, `THB`, `MYR`, `IDR`, `CHF`, `ZAR`

@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>查多地区 AI 订阅官方标价 · 算年付回本月份 · 固定 Token 工作负载估算 API 成本 · 本机检测 HTTP / SSE 接口</strong><br/>
-  内置 28 条多地区官方订阅快照（覆盖 6 个国家/地区）与 16 条官方 API 短请求费率；商家与网关目录为 <code>.example</code> 合成演示样本。<br/>
+  内置 28 条多地区官方订阅快照（覆盖 6 个国家/地区）、<strong>30 条 7 大厂商官方 API 短请求费率</strong>（OpenAI / Anthropic / Google / DeepSeek / xAI / Z.ai GLM / MiniMax）与 20 币种欧洲央行（ECB）官方参考汇率；商家与网关目录为 <code>.example</code> 合成演示样本。<br/>
   三个核心包与脚本采用 <strong>MIT</strong>；Web 应用采用<strong>非商业源码开放许可</strong>。本地浏览、测算与查看示例报告无需数据库或 API Key；真实接口检测需临时测试密钥。
 </p>
 
@@ -55,9 +55,9 @@
 
 | 模块 | 解决的问题 | 数据与能力边界 | 路由 |
 | --- | --- | --- | --- |
-| **多地区官方订阅价** | 对比 OpenAI、Anthropic、Google、xAI 官网与可核验 App Store 原币标价、含税口径与年付回本点 | 2026-12-20 公开核验基准（覆盖 6 个国家/地区；参考汇率 IMF 2026-12-18），未确认周期档位不纳入最低价 | `/official-prices` |
+| **多地区官方订阅价** | 对比 OpenAI、Anthropic、Google、xAI 官网与可核验 App Store 原币标价、含税口径与年付回本点 | 公开核验基准（覆盖 6 个国家/地区；欧洲央行 ECB 官方参考汇率实时核对，仅真实变动才更新），未确认周期档位不纳入最低价 | `/official-prices` |
 | **第三方商家比价与收录框架** | 展示有货优先、无人工置顶的确定性排序、多席位起购总价与商家收录模板 | 本地合成 `.example` 演示样本（不含真实交易跳转与生产底库） | `/channels` · `/apply` |
-| **官方 API 与网关成本估算** | 指定统一短请求 Token 规模与缓存读取比例，同模型、同协议横向估算官方直连与演示网关成本 | 16 个官方模型公开短请求费率 + 协议准入过滤（未声明支持协议的网关单列排除） | `/official-api` · `/api-gateways` |
+| **官方 API 与网关成本估算** | 指定统一短请求 Token 规模与缓存读取比例，同模型、同协议横向估算官方直连与演示网关成本 | **30 个官方模型**公开短请求费率（7 大厂商，含错峰与 Batch 折扣）+ 协议准入过滤 | `/official-api` · `/api-gateways` |
 | **API 协议与性能检测器** | 本机测试 OpenAI / Anthropic / Gemini 兼容接口连通性、首字节/TTFT/总耗时、SSE 有效文本与 Usage 完整性，网页离线导入脱敏报告 | **纯 MIT 本地 CLI**（临时 Key 仅直连你指定的目标接口，社区版不代理不保存） | `/api-gateways/inspector` |
 | **交互式订阅测算器** | Claude Pro 年付回本与倒挂测算、ChatGPT Plus 加购额度支出临界点、Google AI 官方家庭预算分摊 | **纯 MIT 计算内核** `@aiduoduo/subscription-math` | `/compare/claude-pro` 等 |
 | **网络与平台状态诊断** | 手动触发的 5 大官方 Statuspage 状态查询、纯离线 IPv4 CIDR 计算与本地零 STUN WebRTC 检查 | 无默认业务外联、零设备指纹、零 IP 历史落盘 | `/ip` |
@@ -127,10 +127,16 @@ npm run dev
 ### 常用验证命令
 
 ```bash
-npm run test        # 校验全部数据完整性与约束 + 运行 3 个 MIT 核心包单元测试
+npm run test        # 校验全部数据完整性与约束 + 运行同步器与 3 个 MIT 核心包单元测试
+npm run sync:check  # 只读检查最新欧洲央行 ECB 参考汇率与官方 API 标价偏移（零写入）
 npm run typecheck   # 全 Monorepo TypeScript 严格类型检查
 npm run build       # 构建全部 MIT 包与 Next.js 生产产物
 ```
+
+### 数据透明更新机制（Real-Diff-Only）
+
+- **汇率自动核对**：工作日通过 [`.github/workflows/sync-official-data.yml`](./.github/workflows/sync-official-data.yml) 核对欧洲央行（ECB）官方每日 XML 汇率；**仅在官方发布新日期且数值真实变化、并通过 ±20% 熔断与全套单测时才自动提交**，无变化零提交。
+- **模型标价与限时价监控**：自动核对支持公开 Markdown 定价表的厂商（Anthropic / Z.ai）与 `promoEndsAt` 到期提醒（如 `Gemini 3.8 Flash` 限时价 `2026-12-31`），仅在检出真实偏移时发单条去重告警供人工复核，详见 [官方数据变更日志](./docs/DATA_CHANGELOG.md)。
 
 ---
 
@@ -183,6 +189,7 @@ npm --workspace @aiduoduo/api-inspector run test
 - [第三方 AI 订阅商家公开收录规范](./docs/merchant-admission.md)
 - [API 网关公开收录与披露规范](./docs/api-gateway-admission.md)（含关联运营利益冲突隔离准则）
 - [数据口径与核验政策](./docs/data-policy.md)
+- [官方数据变更日志（DATA_CHANGELOG）](./docs/DATA_CHANGELOG.md)
 - [项目架构说明](./docs/architecture.md)
 
 ---

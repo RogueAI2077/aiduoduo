@@ -11,6 +11,7 @@ import {
   calculateOfficialApiWorkload,
   compareGatewaysForWorkload,
 } from '@aiduoduo/subscription-math';
+import { formatFxSourceLabel } from '@/lib/format-fx';
 
 interface Props {
   models: OfficialApiModel[];
@@ -179,7 +180,7 @@ export function ApiTransitClient({ models, gateways, fx, initialQuery = '' }: Pr
             <strong style={{ color: 'var(--primary-dark)' }}>¥{officialCost.totalCNY.toFixed(2)} CNY</strong>
           </span>
           <span style={{ color: 'var(--muted)' }}>
-            参考汇率：IMF {fx.asOf}（1 USD = ¥{cnyPerUsd}）
+            参考汇率：{formatFxSourceLabel(fx)}（1 USD = ¥{cnyPerUsd}）
           </span>
         </div>
       </div>

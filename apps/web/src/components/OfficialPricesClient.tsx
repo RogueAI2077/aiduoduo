@@ -12,6 +12,7 @@ import {
   evaluateAnnualDecision,
   formatMoney,
 } from '@aiduoduo/subscription-math';
+import { formatFxSourceLabel } from '@/lib/format-fx';
 
 interface Props {
   records: OfficialSubscriptionRecord[];
@@ -80,7 +81,7 @@ export function OfficialPricesClient({
               rel="noopener noreferrer"
               style={{ color: 'var(--primary-dark)', textDecoration: 'underline' }}
             >
-              IMF {fx.asOf} ↗
+              {formatFxSourceLabel(fx)} ↗
             </a>
             ）。未获充分周期证据的商店同名档位暂不纳入最低价比较。
           </p>

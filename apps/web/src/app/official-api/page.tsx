@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 
 export default function OfficialApiPage() {
   const data = loadCommunityDataset();
-  return <OfficialApiClient models={data.officialApis} fx={data.fx} />;
+  return <OfficialApiClient models={data.officialApis} fx={data.fx} verifiedAt={data.officialApisVerifiedAt} />;
 }

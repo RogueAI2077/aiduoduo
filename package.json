@@ -16,8 +16,10 @@
     "build:packages": "npm --workspace @aiduoduo/price-schema run build && npm --workspace @aiduoduo/subscription-math run build && npm --workspace @aiduoduo/api-inspector run build",
     "start": "npm --workspace @aiduoduo/web run start",
     "typecheck": "npm --workspace @aiduoduo/price-schema run typecheck && npm --workspace @aiduoduo/subscription-math run typecheck && npm --workspace @aiduoduo/api-inspector run typecheck && npm --workspace @aiduoduo/web run typecheck",
-    "test": "npm run verify:data && npm --workspace @aiduoduo/price-schema run test && npm --workspace @aiduoduo/subscription-math run test && npm --workspace @aiduoduo/api-inspector run test",
+    "test": "npm run verify:data && node --test scripts/sync-official-data.test.mjs && npm --workspace @aiduoduo/price-schema run test && npm --workspace @aiduoduo/subscription-math run test && npm --workspace @aiduoduo/api-inspector run test",
     "verify:data": "node scripts/verify-community-data.mjs",
+    "sync:check": "node scripts/sync-official-data.mjs --check",
+    "sync:official": "node scripts/sync-official-data.mjs --write-fx",
     "inspect": "node packages/api-inspector/dist/src/cli.js"
   }
 }

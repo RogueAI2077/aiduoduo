@@ -4,13 +4,15 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { ExchangeRateTable, OfficialApiModel } from '@aiduoduo/price-schema';
 import { calculateOfficialApiWorkload } from '@aiduoduo/subscription-math';
+import { formatFxSourceLabel } from '@/lib/format-fx';
 
 interface Props {
   models: OfficialApiModel[];
   fx: ExchangeRateTable;
+  verifiedAt: string;
 }
 
-export function OfficialApiClient({ models, fx }: Props) {
+export function OfficialApiClient({ models, fx, verifiedAt }: Props) {
   const [provider, setProvider] = useState<string>('all');
   const [inputM, setInputM] = useState<number>(1);
   const [outputM, setOutputM] = useState<number>(0.2);
@@ -45,7 +47,7 @@ export function OfficialApiClient({ models, fx }: Props) {
         <div>
           <h1>官方模型 API 定价与指定假设下成本估算</h1>
           <p>
-            基于 2026-12-20 公开官方短请求费率表，按统一 Token 规模与缓存读取命中率估算横向成本。长上下文阶梯加价、缓存写入/存储小时费及地区税费请以各厂商官方文档为准。
+            基于 {verifiedAt} 公开核验的 {models.length} 个官方短请求费率表，按统一 Token 规模与缓存读取命中率估算横向成本。长上下文阶梯加价、缓存写入/存储小时费及地区税费请以各厂商官方文档为准。
           </p>
         </div>
         <Link href="/api-gateways" className="btn btn-primary">
@@ -121,7 +123,7 @@ export function OfficialApiClient({ models, fx }: Props) {
           ))}
         </div>
         <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>
-          参考汇率：IMF {fx.asOf}（1 USD ≈ ¥{cnyPerUsd}）· 仅对已核验 Batch 折扣的模型生效
+          参考汇率：{formatFxSourceLabel(fx)}（1 USD ≈ ¥{cnyPerUsd}）· 仅对已核验 Batch 折扣的模型生效
         </span>
       </div>
 

@@ -8,6 +8,7 @@ export default function IndexPage() {
     <HomeClient
       fx={data.fx}
       officialSubscriptions={data.officialSubscriptions}
+      officialApiCount={data.officialApis.length}
       guides={COMMUNITY_GUIDES}
     />
   );

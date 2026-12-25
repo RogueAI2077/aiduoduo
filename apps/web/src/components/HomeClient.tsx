@@ -6,14 +6,16 @@ import { useState, type FormEvent } from 'react';
 import type { ExchangeRateTable, OfficialSubscriptionRecord } from '@aiduoduo/price-schema';
 import { convertMinorToTargetMajor, formatMoney } from '@aiduoduo/subscription-math';
 import type { CommunityGuide } from '@/lib/guides-data';
+import { formatFxSourceLabel } from '@/lib/format-fx';
 
 interface Props {
   fx: ExchangeRateTable;
   officialSubscriptions: OfficialSubscriptionRecord[];
+  officialApiCount: number;
   guides: CommunityGuide[];
 }
 
-export function HomeClient({ fx, officialSubscriptions, guides }: Props) {
+export function HomeClient({ fx, officialSubscriptions, officialApiCount, guides }: Props) {
   const router = useRouter();
   const [mode, setMode] = useState<'official' | 'gateways' | 'channels'>('official');
   const [query, setQuery] = useState('');
@@ -55,7 +57,7 @@ export function HomeClient({ fx, officialSubscriptions, guides }: Props) {
             <em>怎么买更划算？</em>
           </h1>
           <p className="hero-desc">
-            以 2026-12 公开核验的多地区官方订阅（当前覆盖 6 个国家/地区）与 16 个官方 API 费率为基准，提供无人工置顶的第三方商家比价演示框架、固定工作负载 API 成本估算与本机运行的接口协议检测器。
+            以 2026-12 公开核验的多地区官方订阅（当前覆盖 6 个国家/地区）与 {officialApiCount} 个官方 API 费率为基准，提供无人工置顶的第三方商家比价演示框架、固定工作负载 API 成本估算与本机运行的接口协议检测器。
           </p>
         </div>
 
@@ -127,7 +129,7 @@ export function HomeClient({ fx, officialSubscriptions, guides }: Props) {
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, fontSize: 11.5, color: 'var(--muted)' }}>
         <span>编辑示例卡片（仅作常见订阅基准展示，非商业推荐位）</span>
-        <span>参考汇率：IMF {fx.asOf}（1 USD ≈ ¥{fx.ratesPerUSD.CNY}）</span>
+        <span>参考汇率：{formatFxSourceLabel(fx)}（1 USD ≈ ¥{fx.ratesPerUSD.CNY}）</span>
       </div>
 
       {/* Authentic aiduoduo.cc 3-column featured grid using neutral typographic vendor badges (zero third-party logo trademark risk) */}
@@ -293,7 +295,7 @@ export function HomeClient({ fx, officialSubscriptions, guides }: Props) {
             <h3>官方 API 与网关成本估算</h3>
             <p>指定统一短请求 Token 规模与缓存读取比例，按同模型、同协议估算官方直连与演示网关成本。</p>
             <span className="guide-meta">
-              <span>16 个官方模型基准</span>
+              <span>{officialApiCount} 个官方模型基准</span>
               <span>进入 →</span>
             </span>
           </Link>

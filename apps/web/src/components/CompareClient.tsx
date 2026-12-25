@@ -9,6 +9,7 @@ import {
   formatMoney,
   minorToMajor,
 } from '@aiduoduo/subscription-math';
+import { formatFxSourceLabel } from '@/lib/format-fx';
 
 interface Props {
   slug: 'claude-pro' | 'codex' | 'gemini';
@@ -106,7 +107,7 @@ export function CompareClient({ slug, records, fx, initialPreset }: Props) {
                 : 'Google AI (Gemini) 档位月均与官方家庭组分摊测算'}
           </h1>
           <p>
-            由纯 MIT 核心包 <code>@aiduoduo/subscription-math</code> 实时计算；套餐月/年费基准来自已核验官方记录，参考汇率采用 IMF {fx.asOf}（1 USD = ¥{cnyPerUsd}）。
+            由纯 MIT 核心包 <code>@aiduoduo/subscription-math</code> 实时计算；套餐月/年费基准来自已核验官方记录，参考汇率采用 {formatFxSourceLabel(fx)}（1 USD = ¥{cnyPerUsd}）。
           </p>
         </div>
         <div className="pill-row">

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-25",
   "unit": "USD per 1,000,000 tokens (standard short-context tier; excludes cache write/storage & long-context surcharges)",
   "models": [
     {
@@ -14,7 +14,7 @@
       "batchDiscount": 0.5,
       "contextWindow": 1050000,
       "pricingConditions": "标准短上下文档位（单次请求 ≤272K 输入）",
-      "verifiedAt": "2026-12-20",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing"
     },
     {
@@ -28,7 +28,7 @@
       "batchDiscount": 0.5,
       "contextWindow": 1050000,
       "pricingConditions": "标准短上下文档位（单次请求 ≤272K 输入）",
-      "verifiedAt": "2026-12-20",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing"
     },
     {
@@ -42,7 +42,7 @@
       "batchDiscount": 0.5,
       "contextWindow": 1050000,
       "pricingConditions": "标准短上下文档位（单次请求 ≤272K 输入）",
-      "verifiedAt": "2026-12-20",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing"
     },
     {
@@ -55,9 +55,37 @@
       "outputPerMillionUSD": 0.5,
       "batchDiscount": 0.5,
       "contextWindow": 1050000,
-      "pricingConditions": "标准短上下文档位",
-      "verifiedAt": "2026-12-20",
+      "pricingConditions": "标准短上下文档位（单次请求 ≤272K 输入）",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "openai-gpt-5-4-mini",
+      "provider": "OpenAI",
+      "model": "GPT-5.4 mini",
+      "protocol": "openai-responses",
+      "inputPerMillionUSD": 0.75,
+      "cachedInputPerMillionUSD": 0.075,
+      "outputPerMillionUSD": 4.5,
+      "batchDiscount": 0.5,
+      "contextWindow": 400000,
+      "pricingConditions": "标准付费档（最大输入 272K / 输出 128K）；支持 Batch 与 Flex 5 折",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    {
+      "id": "openai-gpt-5-4-nano",
+      "provider": "OpenAI",
+      "model": "GPT-5.4 nano",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 0.2,
+      "cachedInputPerMillionUSD": 0.02,
+      "outputPerMillionUSD": 1.25,
+      "batchDiscount": 0.5,
+      "contextWindow": 400000,
+      "pricingConditions": "高频轻量推理档（最大输入 272K / 输出 128K）；支持 Batch 与 Flex 5 折",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.4-nano"
     },
     {
       "id": "anthropic-claude-fable-5-2",
@@ -69,8 +97,22 @@
       "outputPerMillionUSD": 40.0,
       "batchDiscount": 0.5,
       "contextWindow": 1000000,
-      "pricingConditions": "不含缓存写入加价（5m/1h TTL 另计）",
-      "verifiedAt": "2026-12-20",
+      "pricingConditions": "不含缓存写入加价（5m $10 / 1h $16）；缓存读取为 0.025x",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "anthropic-claude-opus-5-6",
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "protocol": "anthropic-messages",
+      "inputPerMillionUSD": 4.0,
+      "cachedInputPerMillionUSD": 0.2,
+      "outputPerMillionUSD": 20.0,
+      "batchDiscount": 0.5,
+      "contextWindow": 1000000,
+      "pricingConditions": "当前主力旗舰；不含缓存写入加价（5m $5 / 1h $8）；US-only 推理 1.1x",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     {
@@ -83,8 +125,22 @@
       "outputPerMillionUSD": 20.0,
       "batchDiscount": 0.5,
       "contextWindow": 1000000,
-      "pricingConditions": "不含缓存写入加价",
-      "verifiedAt": "2026-12-20",
+      "pricingConditions": "不含缓存写入加价（5m $5 / 1h $8）",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "anthropic-claude-sonnet-5-6",
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5.6",
+      "protocol": "anthropic-messages",
+      "inputPerMillionUSD": 2.0,
+      "cachedInputPerMillionUSD": 0.1,
+      "outputPerMillionUSD": 10.0,
+      "batchDiscount": 0.5,
+      "contextWindow": 1000000,
+      "pricingConditions": "当前最新 Sonnet；不含缓存写入加价（5m $2.50 / 1h $4）；缓存读取 0.05x",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     {
@@ -97,8 +153,8 @@
       "outputPerMillionUSD": 10.0,
       "batchDiscount": 0.5,
       "contextWindow": 1000000,
-      "pricingConditions": "不含缓存写入加价",
-      "verifiedAt": "2026-12-20",
+      "pricingConditions": "不含缓存写入加价（5m $2.50 / 1h $4）",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     {
@@ -111,8 +167,8 @@
       "outputPerMillionUSD": 0.5,
       "batchDiscount": 0.5,
       "contextWindow": 1000000,
-      "pricingConditions": "标准短上下文档位（<100K 输入）；不含缓存写入加价",
-      "verifiedAt": "2026-12-20",
+      "pricingConditions": "标准短上下文档位（≤100K 输入；>100K 为 $0.50/$2.50）；不含缓存写入加价",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     {
@@ -196,8 +252,22 @@
       "outputPerMillionUSD": 3.96,
       "batchDiscount": null,
       "contextWindow": 1000000,
-      "pricingConditions": "峰时费率；周末及错峰时段官方自动 5 折（非 Batch API 折扣）",
-      "verifiedAt": "2026-12-20",
+      "pricingConditions": "峰时（工作日 UTC 01:00–04:00 & 06:00–10:00）；周末及错峰时段官方自动 5 折",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "id": "deepseek-v4-pro-offpeak",
+      "provider": "DeepSeek",
+      "model": "DeepSeek V4 Pro (错峰/周末)",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 0.66,
+      "cachedInputPerMillionUSD": 0.022,
+      "outputPerMillionUSD": 1.98,
+      "batchDiscount": null,
+      "contextWindow": 1000000,
+      "pricingConditions": "错峰与周末/法定节假日官方自动 5 折（非 Batch API 折扣）",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/"
     },
     {
@@ -210,8 +280,22 @@
       "outputPerMillionUSD": 1.2,
       "batchDiscount": null,
       "contextWindow": 1000000,
-      "pricingConditions": "峰时费率；周末及错峰时段官方自动 5 折（非 Batch API 折扣）",
-      "verifiedAt": "2026-12-20",
+      "pricingConditions": "峰时费率（支持视觉输入）；周末及错峰时段官方自动 5 折",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "id": "deepseek-v4-1-flash-offpeak",
+      "provider": "DeepSeek",
+      "model": "DeepSeek V4.1 Flash (错峰/周末)",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 0.15,
+      "cachedInputPerMillionUSD": 0.003,
+      "outputPerMillionUSD": 0.6,
+      "batchDiscount": null,
+      "contextWindow": 1000000,
+      "pricingConditions": "错峰与周末/法定节假日官方自动 5 折（支持视觉输入）",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/"
     },
     {
@@ -224,9 +308,121 @@
       "outputPerMillionUSD": 6.0,
       "batchDiscount": 0.2,
       "contextWindow": 500000,
-      "pricingConditions": "标准短上下文档位（≤200K 输入）；官方 Batch 折扣为 20%",
-      "verifiedAt": "2026-12-20",
+      "pricingConditions": "标准短上下文档位（<200K 输入；≥200K 全额翻倍）；官方 Batch 折扣为 20%",
+      "verifiedAt": "2026-12-25",
       "sourceUrl": "https://docs.grok.com/developers/pricing"
+    },
+    {
+      "id": "xai-grok-4-6",
+      "provider": "xAI",
+      "model": "Grok 4.6",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 2.0,
+      "cachedInputPerMillionUSD": 0.5,
+      "outputPerMillionUSD": 6.0,
+      "batchDiscount": 0.2,
+      "contextWindow": 500000,
+      "pricingConditions": "标准短上下文档位（<200K 输入；≥200K 全额翻倍）；官方 Batch 折扣为 20%",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://docs.grok.com/developers/pricing"
+    },
+    {
+      "id": "xai-grok-4-5",
+      "provider": "xAI",
+      "model": "Grok 4.5",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 2.0,
+      "cachedInputPerMillionUSD": 0.3,
+      "outputPerMillionUSD": 6.0,
+      "batchDiscount": 0.2,
+      "contextWindow": 500000,
+      "pricingConditions": "标准短上下文档位（<200K 输入；≥200K 翻倍）；缓存读取较 4.7 更低（$0.30/1M）",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://docs.grok.com/developers/pricing"
+    },
+    {
+      "id": "xai-grok-4-3",
+      "provider": "xAI",
+      "model": "Grok 4.3",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 1.25,
+      "cachedInputPerMillionUSD": 0.2,
+      "outputPerMillionUSD": 2.5,
+      "batchDiscount": 0.2,
+      "contextWindow": 1000000,
+      "pricingConditions": "1M 超长上下文档位（<200K 输入；≥200K 翻倍）；官方 Batch 折扣为 20%",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://docs.grok.com/developers/pricing"
+    },
+    {
+      "id": "zai-glm-5-4",
+      "provider": "Z.ai (GLM)",
+      "model": "GLM-5.4",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 1.4,
+      "cachedInputPerMillionUSD": 0.26,
+      "outputPerMillionUSD": 4.4,
+      "batchDiscount": null,
+      "contextWindow": 1000000,
+      "pricingConditions": "Z.ai 国际站公开标价（Loop Transformer 旗舰，1M 上下文，缓存存储限时免费）",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://docs.z.ai/guides/overview/pricing"
+    },
+    {
+      "id": "zai-glm-5-3-flashx",
+      "provider": "Z.ai (GLM)",
+      "model": "GLM-5.3-FlashX",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 0.37,
+      "cachedInputPerMillionUSD": 0.075,
+      "outputPerMillionUSD": 1.25,
+      "batchDiscount": null,
+      "contextWindow": 1000000,
+      "pricingConditions": "高速多模态档（200 tok/s，1M 上下文，缓存存储限时免费）",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://docs.z.ai/guides/overview/pricing"
+    },
+    {
+      "id": "zai-glm-5-3-flash",
+      "provider": "Z.ai (GLM)",
+      "model": "GLM-5.3-Flash",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 0.15,
+      "cachedInputPerMillionUSD": 0.03,
+      "outputPerMillionUSD": 0.5,
+      "batchDiscount": null,
+      "contextWindow": 1000000,
+      "pricingConditions": "轻量稀疏+线性注意力多模态档（1M 上下文，缓存存储限时免费）",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://docs.z.ai/guides/overview/pricing"
+    },
+    {
+      "id": "minimax-m4",
+      "provider": "MiniMax",
+      "model": "MiniMax-M4",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 0.8,
+      "cachedInputPerMillionUSD": 0.05,
+      "outputPerMillionUSD": 3.1,
+      "batchDiscount": null,
+      "contextWindow": 1000000,
+      "pricingConditions": "国际站标准按量档（1M 上下文，OpenAI/Anthropic 双协议兼容）；Highspeed 档为 $1.60/$6.20",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://platform.minimax.io/docs/guides/pricing-paygo"
+    },
+    {
+      "id": "minimax-m3-1-flash",
+      "provider": "MiniMax",
+      "model": "MiniMax-M3.1-Flash",
+      "protocol": "openai-chat",
+      "inputPerMillionUSD": 0.15,
+      "cachedInputPerMillionUSD": 0.015,
+      "outputPerMillionUSD": 0.6,
+      "batchDiscount": null,
+      "contextWindow": 1000000,
+      "pricingConditions": "国际站轻量多模态编码档（1M 上下文）",
+      "verifiedAt": "2026-12-25",
+      "sourceUrl": "https://platform.minimax.io/docs/guides/pricing-paygo"
     }
   ]
 }

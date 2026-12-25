@@ -23,6 +23,7 @@ export interface CommunityDataset {
   officialSubscriptions: OfficialSubscriptionRecord[];
   officialVerifiedAt: string;
   officialApis: OfficialApiModel[];
+  officialApisVerifiedAt: string;
   demoMerchants: DemoMerchant[];
   demoOffers: DemoOffer[];
   demoGateways: ApiGatewayProfile[];
@@ -38,6 +39,7 @@ const dataset: CommunityDataset = {
   officialSubscriptions: comparableSubscriptions,
   officialVerifiedAt: subsJson.verifiedAt,
   officialApis: apisJson.models as OfficialApiModel[],
+  officialApisVerifiedAt: apisJson.verifiedAt,
   demoMerchants: sortMerchantsDeterministically(merchantsJson.merchants as DemoMerchant[]),
   demoOffers: offersJson.offers as DemoOffer[],
   demoGateways: gatewaysJson.gateways as ApiGatewayProfile[],
