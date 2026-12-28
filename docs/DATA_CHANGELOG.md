@@ -2,6 +2,11 @@
 
 > Automated real-diff-only log for `data/official/`. Entries are appended **only** when official central bank FX rates or primary-source vendor pricing genuinely change—zero empty commits.
 
+## 2026-12-28 — Official ECB Reference FX Sync
+
+- **Source**: [European Central Bank (ECB) Euro Foreign Exchange Reference Rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml)
+- **Core FX Deltas (per 1 USD)**: CNY `6.6791 → 6.6831` (+0.06%) · JPY `161.95 → 162.57` (+0.38%) · GBP `0.782777 → 0.782411` (-0.05%) · EUR `0.935016 → 0.936593` (+0.17%) · MXN `19.9364 → 19.9578` (+0.11%) · INR `92.8943 → 93.4958` (+0.65%) · BRL `5.6492 → 5.6777` (+0.50%)
+
 ## 2026-12-25 — Official API Pricing Expansion (+14 Primary-Source Verified Models)
 
 - **Coverage**: Expanded `data/official/api-prices.json` from 16 models (5 providers) to **30 official models across 7 providers** (`OpenAI`, `Anthropic`, `Google`, `DeepSeek`, `xAI`, `Z.ai (GLM)`, `MiniMax`).
