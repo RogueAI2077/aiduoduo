@@ -2,6 +2,11 @@
 
 > Automated real-diff-only log for `data/official/`. Entries are appended **only** when official central bank FX rates or primary-source vendor pricing genuinely change—zero empty commits.
 
+## 2026-12-30 — Official ECB Reference FX Sync
+
+- **Source**: [European Central Bank (ECB) Euro Foreign Exchange Reference Rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml)
+- **Core FX Deltas (per 1 USD)**: CNY `6.6726 → 6.6621` (-0.16%) · JPY `162.79 → 162.53` (-0.16%) · GBP `0.782358 → 0.787468` (+0.65%) · EUR `0.93791 → 0.943663` (+0.61%) · MXN `19.8971 → 19.9287` (+0.16%) · INR `93.5725 → 93.6798` (+0.11%) · BRL `5.6804 → 5.6718` (-0.15%)
+
 ## 2026-12-29 — Official ECB Reference FX Sync
 
 - **Source**: [European Central Bank (ECB) Euro Foreign Exchange Reference Rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml)
