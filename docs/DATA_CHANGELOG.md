@@ -2,6 +2,15 @@
 
 > Automated real-diff-only log for `data/official/`. Entries are appended **only** when official central bank FX rates or primary-source vendor pricing genuinely change—zero empty commits.
 
+## 2027-01-02 — Official API Pricing Update (`Gemini 3.8 Flash` Post-Promo Standard Rates)
+
+- **Trigger**: Automated promo deadline monitor ([Issue #5](https://github.com/RogueAI2077/aiduoduo/issues/5)) + manual verification against [Google Gemini API Pricing](https://aistudio.google.com/docs/pricing).
+- **Updated Model (`google-gemini-3-8-flash`)**: Introductory promotional rates ended on `2026-12-31` and transitioned to standard paid rates on `2027-01-01`:
+  - Input: `$0.75 → $1.50` / 1M tokens
+  - Cached Input: `$0.075 → $0.15` / 1M tokens
+  - Output: `$3.75 → $7.50` / 1M tokens
+  - Removed expired `promoEndsAt: "2026-12-31"` and updated `verifiedAt` to `2027-01-02`.
+
 ## 2026-12-31 — Official ECB Reference FX Sync
 
 - **Source**: [European Central Bank (ECB) Euro Foreign Exchange Reference Rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml)

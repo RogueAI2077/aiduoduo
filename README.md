@@ -136,7 +136,7 @@ npm run build       # 构建全部 MIT 包与 Next.js 生产产物
 ### 数据透明更新机制（Real-Diff-Only）
 
 - **汇率自动核对**：工作日通过 [`.github/workflows/sync-official-data.yml`](./.github/workflows/sync-official-data.yml) 核对欧洲央行（ECB）官方每日 XML 汇率；**仅在官方发布新日期且数值真实变化、并通过 ±20% 熔断与全套单测时才自动提交**，无变化零提交。
-- **模型标价与限时价监控**：自动核对支持公开 Markdown 定价表的厂商（Anthropic / Z.ai）与 `promoEndsAt` 到期提醒（如 `Gemini 3.8 Flash` 限时价 `2026-12-31`），仅在检出真实偏移时发单条去重告警供人工复核，详见 [官方数据变更日志](./docs/DATA_CHANGELOG.md)。
+- **模型标价与限时价监控**：自动核对支持公开 Markdown 定价表的厂商（Anthropic / Z.ai）与 `promoEndsAt` 到期提醒（例如此前 `Gemini 3.8 Flash` 限时价于 `2026-12-31` 到期后即自动告警并已同步至 2027 标准价），仅在检出真实偏移时发单条去重告警供人工复核，详见 [官方数据变更日志](./docs/DATA_CHANGELOG.md)。
 
 ---
 

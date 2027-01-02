@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "verifiedAt": "2026-12-25",
+  "verifiedAt": "2027-01-02",
   "unit": "USD per 1,000,000 tokens (standard short-context tier; excludes cache write/storage & long-context surcharges)",
   "models": [
     {
@@ -218,14 +218,13 @@
       "provider": "Google",
       "model": "Gemini 3.8 Flash",
       "protocol": "gemini-generate-content",
-      "inputPerMillionUSD": 0.75,
-      "cachedInputPerMillionUSD": 0.075,
-      "outputPerMillionUSD": 3.75,
+      "inputPerMillionUSD": 1.5,
+      "cachedInputPerMillionUSD": 0.15,
+      "outputPerMillionUSD": 7.5,
       "batchDiscount": 0.5,
       "contextWindow": 1048576,
-      "pricingConditions": "限时推广价截至 2026-12-31（2027-01-01 计划调至 $1.50/$7.50）",
-      "promoEndsAt": "2026-12-31",
-      "verifiedAt": "2026-12-20",
+      "pricingConditions": "标准付费档（2027-01-01 起由原限时推广价 $0.75/$0.075/$3.75 恢复标准价；不含缓存存储小时费）",
+      "verifiedAt": "2027-01-02",
       "sourceUrl": "https://aistudio.google.com/docs/pricing"
     },
     {
